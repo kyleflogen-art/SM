@@ -83,18 +83,51 @@
             border-radius: 5px;
         }
 
- 	.page {
-            display: none;
-            padding: 2rem;
-            max-width: 900px;
-            margin: auto;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            margin-bottom: 2rem;
-        }
-        
+ /* Modern Glassmorphism Layout */
+.page {
+    display: none;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1); /* Smooth "S" curve transition */
+    
+    /* Layout styling */
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 40px;
+    
+    /* Glass Effect */
+    background: rgba(255, 255, 255, 0.1); 
+    backdrop-filter: blur(15px) saturate(160%);
+    -webkit-backdrop-filter: blur(15px) saturate(160%);
+    
+    /* Border & Shadow */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    
+    /* Ensure content stays inside */
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* When the page is visible */
+.page.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Adjust heading styles inside the new layout */
+.page h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        } 
+/*button hovering imnida */        
   button {
     background-color: green;
     color: white;
@@ -112,6 +145,7 @@
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 20px;
 }
+/* card content-container kineme */
 .about-card {
     background: rgba(255, 255, 255, 0.9);
     padding: 30px;
@@ -138,7 +172,49 @@
     color: #555;
     line-height: 1.5;
 }
+/* Specific transition for the Home Section content */
+#home.active .content-container img {
+    animation: zoomIn 1s ease-out forwards;
+}
 
+#home.active h2 {
+    animation: slideDown 0.8s ease-out forwards;
+}
+
+#about.active h2 {
+    animation: slideDown 0.8s ease-out forwards;
+}
+#organization.active h2 {
+    animation: slideDown 0.8s ease-out forwards;
+}
+#Activities & Events.active h2 {
+    animation: slideDown 0.8s ease-out forwards;
+}
+
+
+/* Keyframes for the Image */
+@keyframes zoomIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Keyframes for the Welcome Text */
+@keyframes slideDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
 
 
@@ -152,30 +228,64 @@
             border-bottom: 2px solid #0056b3;
             padding-bottom: 5px;
         }
-        
-        .event-item h4 {
-            margin-top: 0;
-            color: #0056b3;
-        }
-        
-        .event-item {
-            margin-bottom: 1.5rem;
-            padding: 2rem;
-            background-color: #f9f9f9;
-            border-left: 4px solid #0056b3;
-        }
-        
-        .event-item img:hover {
-            transform: scale(1.05);
-           box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-        }
+        /* Activities & Events Grid */
+.event-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin-top: 30px;
+}
 
-        .event-item img {
-            width: 100%;
-            max-width: 400px;
-            height: auto;
-            margin: 5px;
-        }
+.event-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.event-item:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-5px);
+}
+
+.event-item h4 {
+    font-size: 1.8rem;
+    color: #00C6FF; /* Bright neon blue for visibility */
+    margin: 0 0 10px 0;
+    text-transform: uppercase;
+}
+
+.event-item p {
+    color: #ddd;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+/* Image Gallery Grid inside each event */
+.image-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.image-gallery img {
+    width: 100%;
+    height: 200px; /* Uniform height for a cleaner look */
+    object-fit: cover; /* Prevents stretching */
+    border-radius: 12px;
+    transition: all 0.4s ease;
+    filter: brightness(0.9);
+}
+
+.image-gallery img:hover {
+    transform: scale(1.03);
+    filter: brightness(1.1);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+.event-item 
+        
+       
 
         .content-container ul {
             padding-left: 20px;
@@ -194,20 +304,32 @@
             border-radius: 8px;
             text-align: center;
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid #192a56;
+            transition: transform 0.3s ease;
 }
 
         .member img {
-            border :5px solid #F4C430;
+            border :5px solid #0000FF;
             width: 100px;
             height: 100px;
             border-radius: 50%;
             object-fit: cover;
             margin-bottom: 10px;
         }
+        .event-item img:hover {
+        transform: scale(1.02);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+        }
+        .event-item img {
+            width: 250%;
+            max-width: 500px;
+            height: auto;
+            margin: 5px;
+        }
         
         .member:hover {
-            transform: scale(1.05);
-           box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
         }
         
         .form-container {
@@ -380,18 +502,7 @@
 ‎            border-radius: 8px;
 ‎            z-index: 2000;
 ‎        }
-  .dropdown-menu a { 
-‎            padding: 12px; 
-‎            display: block; 
-‎            color: #333 !important; 
-‎            text-decoration: none; 
-‎            font-size: 14px; 
-‎            border-bottom: 1px solid #eee; 
-‎        }
-.dropdown-menu a:hover { background-color: #f1f1f1; }
-‎        .show { display: block; }
-‎
-
+ 
         .org-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -420,6 +531,7 @@
                 <li><a href="#" onclick="showPage('organization')">Organization</a></li>
                 <li><a href="#" onclick="showPage('products')">Activities & Events</a></li>
                 <li><a href="#" onclick="showPage('feedback')">Feedback</a></li>
+                <li><a href="#" onclick="showpage('Application')">Application</a></li>
             </ul>
         </nav>
     </header>
@@ -640,7 +752,9 @@ function showPage(pageId) {
 document.addEventListener('DOMContentLoaded', () => {
     showPage('home');
     
+    
         });
     </script>
 </body>
 		</html>
+
